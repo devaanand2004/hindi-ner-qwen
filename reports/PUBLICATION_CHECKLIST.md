@@ -1,22 +1,40 @@
-# Hindi NER dataset · release checklist
+# Published annotations and reconstruction checks
 
-**Status — local draft.** No repository has been created. The suggested short name is `naamapadam-hi-ner-cleaned`. No owner or public destination has been approved.
+The [Hugging Face dataset](https://huggingface.co/datasets/Deva03/naamapadam-hi-ner-cleaned) contains both processed splits. We downloaded all four release files without signing in and compared them with the local export. The [verified revision](https://huggingface.co/datasets/Deva03/naamapadam-hi-ner-cleaned/tree/fd7481e4cb7c708dbcfa8e6cf95e7e35b53c9ac3) reproduced the exact JSON Lines inputs recorded in the [original training run](../results/training/run.json).
 
-## Evidence to resolve
+| Split | Selected rows | Mentions | Empty targets | Repaired tags | Rows with a repair |
+|---|---:|---:|---:|---:|---:|
+| Train | 10,000 | 20,852 | 1,008 | 28 | 21 |
+| Validation | 1,000 | 2,154 | 97 | 2 | 2 |
 
-The [Hub card](https://huggingface.co/datasets/ai4bharat/naamapadam) carries CC0-1.0 metadata and distinguishes packaging from underlying text. The [paper](https://arxiv.org/pdf/2212.10168) describes CC0 in its ethics statement. The [loader](https://huggingface.co/datasets/ai4bharat/naamapadam/blob/main/naamapadam.py) declares CC BY-NC 4.0. The original ZIP contained three JSON files. None resolves the claims about redistribution of the Hindi sentences themselves.
+These repair counts cover the final sample. The [cleaning ledger](cleaning_decisions.md) covers the larger pools before selection.
 
-Suggested question for the maintainer, unsent
+## Contents
 
-> May we redistribute a filtered subset of the v1.0 Hindi sentences together with their projected labels and derived JSON spans on a public research dataset repository? Which terms apply to the text, projected labels and packaging, and what attribution or additional restrictions should the card include?
+Each published row records its one-based source line in `id`, its original token count in `n_tokens` and its ordered `spans`. Each span stores a zero-based start, exclusive end and a type of PER, ORG or LOC. The released files contain no sentence strings, mention strings, test examples or test labels.
 
-## Local preflight
+The [source card](https://huggingface.co/datasets/ai4bharat/naamapadam) distinguishes the CC0 packaging from ownership of the underlying text. The [legacy loader](https://huggingface.co/datasets/ai4bharat/naamapadam/blob/main/naamapadam.py) specifies CC BY-NC 4.0. The release separates derived annotations from the source sentences and credits AI4Bharat. See the dataset card for provenance and limitations. The full-text Parquet export stays local.
 
-Run `.\.venv\Scripts\python.exe -m src.publish_dataset` from the project directory. With no arguments this validates the allowlist, verified data hashes, card metadata and credential availability locally. It does not create a repository, check remote privileges or disclose credentials. Keep the release folder limited to the card and two Parquet files. Store rights evidence separately, outside the staging folder.
+## Reproduce the checks
 
-## After permission is established
+Use the [original Hindi ZIP](https://huggingface.co/datasets/ai4bharat/naamapadam/resolve/9d4f21ac57d11ed4f9ea64854fdc9f5618e61acc/data/hi_IndicNER_v1.0.zip) and follow the [reconstruction steps](../README.md#recover-the-exact-training-and-validation-rows). The reconstruction script verifies the ZIP, annotations and final JSONL digests. It never reads the test member.
 
-1. Record written evidence for the intended redistribution. Set the correct license metadata and replace the hold notice in the card. Make corresponding changes in the card generator before regenerating reports. Review the card and dataset, including any names and sensitive text.
-2. Authenticate with the approved personal Hugging Face account. Use the Hub credential store or environment. Never put a token into code, a notebook, shell arguments or the card.
-3. Obtain explicit approval for the full owner/repository destination and final card. The uploader requires `--publish`, `--repo`, an identical `--confirm-destination`, `--rights-evidence` pointing to a local text file and `--approved-card-sha256` from the reviewed preflight. It checks the account name and refuses an existing repository. The presence of an evidence file cannot establish rights by itself.
-4. The uploader commits only the three allowlisted files, downloads the resulting revision anonymously, checks the hashes, reads both Parquet files and compares them to the local tables. Keep `artifacts/published_receipt.json` as evidence only after the check succeeds. If a remote action fails, inspect its state before retrying. No remote verification was performed in this phase.
+To recreate the annotation tables from scratch, first [rebuild the data](DATA_PIPELINE.md). From the repository root, run the following commands.
+
+```bash
+python -m src.export_annotations --out annotations
+python -m src.reconstruct --archive ../hi_IndicNER_v1.0.zip --annotations annotations --out restored
+```
+
+The [exporter](../src/export_annotations.py) checks the source-derived spans against every selected training and validation target before writing the annotation files.
+
+## SHA-256 digests
+
+| File | SHA-256 |
+|---|---|
+| `README.md` | `5f037920680b4a1ba8f995c1ea4acf063ae61ac94cbcac9b7a6a7f4decb3300b` |
+| `reconstruct.py` | `f8a50637c82beb35fa848952780a38a477aedb3dfbb2e5d5ee37b7c93e3db202` |
+| `train.jsonl` | `daa477c206875a41facc948b3643d20584e927a36b771ccedb63cc26dde40dff` |
+| `validation.jsonl` | `48e683153a4a5ea2db12cdbd75d916d1883ed9dd0fbf8789eb954960bc2c1c0a` |
+| `restored/train_main.jsonl` | `ede1c895e7fe3dd1e67cdbc825361185df9e15baf421656ec335f904543d2304` |
+| `restored/validation_subset.jsonl` | `da7de8b5b31eb0a0dd7a38c20abaeeea65715cb85e76603f2502097a886dbc30` |

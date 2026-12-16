@@ -208,6 +208,18 @@ The [replay script](evaluation/replay_report.py) checks the archive and output h
 
 The weight digest distinguishes the original adapter from the same-step Kaggle repeat. Fresh training may produce different bytes even with the same seed. Notebook 07 deliberately stops on a different adapter. The [evaluation notes](evaluation/README.md) explain the checks.
 
+### Recover the exact training and validation rows
+
+The [published dataset](https://huggingface.co/datasets/Deva03/naamapadam-hi-ner-cleaned) contains 10,000 training and 1,000 validation records. Each has a source row ID, a word count and the cleaned entity types and token spans in order. The release leaves the Hindi sentences in the [original Hindi archive](https://huggingface.co/datasets/ai4bharat/naamapadam/resolve/9d4f21ac57d11ed4f9ea64854fdc9f5618e61acc/data/hi_IndicNER_v1.0.zip).
+
+Use the same ZIP as for CPU scoring. From the project root, run the following command with Python 3.12.
+
+```bash
+python -m src.reconstruct --archive ../hi_IndicNER_v1.0.zip --from-hub --out restored
+```
+
+For offline use, download `train.jsonl` and `validation.jsonl` from the [verified release](https://huggingface.co/datasets/Deva03/naamapadam-hi-ner-cleaned/tree/fd7481e4cb7c708dbcfa8e6cf95e7e35b53c9ac3) to a directory called `annotations` and replace `--from-hub` with `--annotations annotations`. The [script](src/reconstruct.py) checks both annotation hashes before reading the original words. The reconstructed `train_main.jsonl` and `validation_subset.jsonl` matched the [training run](results/training/run.json) byte for byte. See the [release verification](reports/PUBLICATION_CHECKLIST.md) for counts and hashes.
+
 ### Rebuild data, baseline and training
 
 - **Data.** Extract the three JSON files from the pinned ZIP into the repository root. Follow the [Python 3.12 rebuild commands](reports/DATA_PIPELINE.md) using [the configuration](configs/data_config.yaml) and [pipeline](run_data_pipeline.py). [Notebooks 01–04](notebooks/) document discovery, noise, overlap and sampling.
@@ -229,5 +241,5 @@ The training run used PyTorch 2.11.0+cu130, Transformers 4.57.3, PEFT 0.18.1, bi
 |---|---|
 | Test predictions | [867 JSON Lines in official order](predictions.jsonl) |
 | Hugging Face model | [Deva03/qwen2.5-0.5b-hindi-ner-qlora](https://huggingface.co/Deva03/qwen2.5-0.5b-hindi-ner-qlora) · Original checkpoint 626 |
-| Hugging Face dataset | Processed train and validation splits prepared locally. Public link pending [redistribution review](reports/PUBLICATION_CHECKLIST.md). |
+| Hugging Face dataset | [Deva03/naamapadam-hi-ner-cleaned](https://huggingface.co/datasets/Deva03/naamapadam-hi-ner-cleaned) · Cleaned spans and [reconstruction instructions](#recover-the-exact-training-and-validation-rows) |
 | Résumé | [View résumé on Google Drive](https://drive.google.com/file/d/1HmWSjtaSghfgsMTiCPXS8UEoVOjT_ljL/view?usp=drive_link) |

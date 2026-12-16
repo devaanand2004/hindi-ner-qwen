@@ -28,7 +28,7 @@ Use the default command without `--replay` for a single build. Add `--force-toke
 def pipeline_guide():
     return f"""# Rebuilding the data pipeline
 
-[Full findings](DATA_PREPARATION_REPORT.md) · [Interview guide](DATA_PHASE_INTERVIEW_GUIDE.md) · [Cleaning](cleaning_decisions.md) · [Release checklist](PUBLICATION_CHECKLIST.md)
+[Full findings](DATA_PREPARATION_REPORT.md) · [Interview guide](DATA_PHASE_INTERVIEW_GUIDE.md) · [Cleaning](cleaning_decisions.md) · [Published annotations](PUBLICATION_CHECKLIST.md)
 
 ## Rebuild
 
@@ -43,7 +43,7 @@ Run `--stage analysis` for discovery through noise analysis. Then `--stage expor
 * `data/evaluation/` keeps inputs and references separate. Only `*_inputs.jsonl` can enter later inference. Never supply references, debug manifests, projected copies of held-out text or generated answers as inputs. Keep empty test positions.
 * `reports/` includes the ledgers, human review queues, diagnostic tables and exact selected IDs. `artifacts/` contains repair, exclusion and span manifests. `data/intermediate/` contains regenerable arrays and grouping details.
 * `notebooks/` contains four executed data notebooks and three Kaggle experiment notebooks. Choose the local Python 3.12 environment in Jupyter. `figures/` contains the data figures and comparison plot. Plot labels use English. Hindi examples use native Unicode text in the reports and notebooks.
-* `hf_dataset/` is a local draft only. Do not redistribute the staged text or examples until licensing is clarified. `python -m src.publish_dataset` performs local preflight only. Git ignores raw files, protected evaluation, environments, credentials and release data. Review all narrative examples too before any future public commit.
+* The [public annotation release](PUBLICATION_CHECKLIST.md) contains source IDs and cleaned token spans. Run `python -m src.export_annotations` after the data build to recreate the tables. The full-text Parquet files in `hf_dataset/` stay local. The separate `src.publish_dataset` utility is for the full-text draft and is unnecessary for reproducing this release.
 
 {REF}
 """
@@ -490,7 +490,7 @@ Use the companion data preparation code and the extracted Hindi v1.0 archive. `c
 
 * {qa["checks"]} file-level overlap checks passed. Source SHA-256 values matched after processing. All exported JSONL records and assistant payloads parsed. Span order, alignment, grounded text, allowed types, round trips, counts, manifest arithmetic and maximum conversation lengths were checked. Gold and inputs matched by ID in original order.
 * Automated suite outcome from [pytest](pytest.txt) was **{(R / "pytest.txt").read_text().strip().splitlines()[-1].split(" in ")[0]}**. Byte-for-byte export replay including the selected IDs was **{"verified" if replay else "not requested for this build"}**. See `artifacts/exports.json` and [QA counts](validation_checks.json).
-* The local Hub staging area contains the card and two standard Parquet files. They match the main training and checkpoint JSONL records. No public upload was performed. Local credentials {"were detected but not used" if get_token() else "were not detected"}. Licensing, account identity and explicit destination approval remain open. No remote load verification is claimed.
+* The [public annotation release](PUBLICATION_CHECKLIST.md) covers both final draws. Using those annotations and AI4Bharat’s original archive reproduced both training inputs byte for byte. The local full-text Parquet files remain separate.
 
 * {archive_note} An independent traversal matched every source ID against either the selected sample or a removal manifest row. All full training pool keys are unique under the formatting rule. The maximal key comparison uses actual strings.
 

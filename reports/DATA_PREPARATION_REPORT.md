@@ -368,7 +368,7 @@ For the future comparison, freeze model revision, training steps, seed, prompt, 
 
 * 48 file-level overlap checks passed. Source SHA-256 values matched after processing. All exported JSONL records and assistant payloads parsed. Span order, alignment, grounded text, allowed types, round trips, counts, manifest arithmetic and maximum conversation lengths were checked. Gold and inputs matched by ID in original order.
 * Automated suite outcome from [pytest](pytest.txt) was **44 passed**. Byte-for-byte export replay including the selected IDs was **verified**. See `artifacts/exports.json` and [QA counts](validation_checks.json).
-* The local Hub staging area contains the card and two standard Parquet files. They match the main training and checkpoint JSONL records. No public upload was performed. Local credentials were not detected. Licensing, account identity and explicit destination approval remain open. No remote load verification is claimed.
+* The [public annotation release](PUBLICATION_CHECKLIST.md) covers both final draws. Using those annotations and AI4Bharat’s original archive reproduced both training inputs byte for byte. The local full-text Parquet files remain separate.
 
 * All three source SHA-256 values matched the corresponding decompressed members of the local ZIP. Its fingerprint appears in `artifacts/archive.json`. This checks extraction integrity only. An independent traversal matched every source ID against either the selected sample or a removal manifest row. All full training pool keys are unique under the formatting rule. The maximal key comparison uses actual strings.
 
