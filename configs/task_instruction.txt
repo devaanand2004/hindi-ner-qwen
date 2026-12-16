@@ -1,0 +1,1 @@
+Extract all named entities in the Hindi sentence. PER = person, ORG = organisation, LOC = location. Copy exact text in mention order, including repeats. Return only JSON {"entities":[{"text":"...","type":"PER"}]} or {"entities":[]} if none.

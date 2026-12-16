@@ -1,0 +1,5 @@
+# Keep archived records, decisions and their digests stable on Windows.
+*.jsonl text eol=lf
+*.tsv text eol=lf
+*.ipynb text eol=lf
+configs/task_instruction.txt text eol=lf

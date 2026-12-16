@@ -1,0 +1,19 @@
+seed: 42
+train_size: 10000
+smoke_size: 150
+validation_size: 1000
+context: 512
+instruction_version: 1
+short_max: 15
+medium_max: 30
+support: 100
+purity: 0.98
+tokenizer: Qwen/Qwen2.5-0.5B-Instruct
+revision: 7ae557604adf67be50417f59c2c2f167def9a775
+tokenizer_hashes:
+  tokenizer.json: c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539
+  tokenizer_config.json: 5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583
+sources:
+  hi_test.json: 346755991b6835677606586cac7040c86b440b9be02602dbe8d812ae9b8728b0
+  hi_train.json: 265a74043c68d3c8e6d8b07014618e7744c6375728d9f4ed3abe1207ee9e1c7e
+  hi_val.json: 6c088005d26b2b372c439c0678afb76269e0e4823f1a994aa3b24c3e4655f2a1

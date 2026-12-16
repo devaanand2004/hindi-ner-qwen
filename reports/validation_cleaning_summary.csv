@@ -1,0 +1,18 @@
+﻿stage,before,removed,repaired,tags,remaining,pct_removed,retained_pct,cumulative_pct,reason
+original,13460,0,0,0,13460,0.0,100.0,0.0,All physical source records
+malformed,13460,0,0,0,13460,0.0,100.0,0.0,"Invalid UTF-8, JSON or blank line"
+empty,13460,0,0,0,13460,0.0,100.0,0.0,Empty sequence
+schema,13460,0,0,0,13460,0.0,100.0,0.0,"Missing, nested, null or invalid fields or tokens"
+mismatch,13460,0,0,0,13460,0.0,100.0,0.0,No safe token alignment
+unknown,13460,0,0,0,13460,0.0,100.0,0.0,Unrecognized label
+test,13460,357,0,0,13103,2.652303120356612,97.3476968796434,2.652303120356612,Test identity including formatting variants
+near,13103,0,0,0,13103,0.0,97.3476968796434,2.652303120356612,Precautionary one-substitution hold against test
+repair,13103,0,56,74,13103,0.0,97.3476968796434,2.652303120356612,"Start new chunk at orphan I, preserving type"
+bio_exclude,13103,0,0,0,13103,0.0,97.3476968796434,2.652303120356612,Still invalid after deterministic repair
+conflict,13103,2,0,0,13101,0.015263680073265664,97.33283803863299,2.6671619613670132,Exclude entire group with competing span targets
+duplicate,13101,5,0,0,13096,0.03816502557056713,97.29569093610698,2.7043090638930165,Redundant copy with identical tokens and equivalent spans
+format_duplicate,13096,4,0,0,13092,0.030543677458766034,97.26597325408618,2.734026745913819,"Equivalent spans under formatting key, retain earliest"
+semantic,13092,0,0,0,13092,0.0,97.26597325408618,2.734026745913819,"Review only, retain uncertain cases and all-O"
+budget,13092,196,0,0,12896,1.497097464100214,95.80980683506687,4.190193164933135,Full conversation exceeds configured context
+pool,12896,0,0,0,12896,0.0,95.80980683506687,4.190193164933135,Eligible before sampling
+sample,12896,11896,0,0,1000,92.24565756823822,7.429420505200595,92.5705794947994,"Outside selected subset, remains in full pool"

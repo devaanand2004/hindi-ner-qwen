@@ -1,0 +1,4 @@
+﻿split,file,bytes,sha256,encoding,format,fields,lines,parsed,valid,invalid,bio_invalid_rows,illegal_transitions,strict_valid,unknown_labels,blank,malformed,invalid_utf8,non_object,missing,unexpected_fields,null,not_array,nested,bad_type,empty,empty_token,mismatch,unknown,replacement
+train,hi_train.json,491996987,265a74043c68d3c8e6d8b07014618e7744c6375728d9f4ed3abe1207ee9e1c7e,UTF-8,JSON Lines,"words:list[str], ner:list[str]",985787,985787,985787,0,3825,5513,981962,{},0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+validation,hi_val.json,6802589,6c088005d26b2b372c439c0678afb76269e0e4823f1a994aa3b24c3e4655f2a1,UTF-8,JSON Lines,"words:list[str], ner:list[str]",13460,13460,13460,0,56,74,13404,{},0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+test,hi_test.json,441127,346755991b6835677606586cac7040c86b440b9be02602dbe8d812ae9b8728b0,UTF-8,JSON Lines,"words:list[str], ner:list[str]",867,867,864,3,7,7,857,{},0,0,0,0,0,0,0,0,0,0,3,0,0,0,0

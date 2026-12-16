@@ -1,0 +1,19 @@
+﻿stage,before,removed,repaired,tags,remaining,pct_removed,retained_pct,cumulative_pct,reason
+original,985787,0,0,0,985787,0.0,100.0,0.0,All physical source records
+malformed,985787,0,0,0,985787,0.0,100.0,0.0,"Invalid UTF-8, JSON or blank line"
+empty,985787,0,0,0,985787,0.0,100.0,0.0,Empty sequence
+schema,985787,0,0,0,985787,0.0,100.0,0.0,"Missing, nested, null or invalid fields or tokens"
+mismatch,985787,0,0,0,985787,0.0,100.0,0.0,No safe token alignment
+unknown,985787,0,0,0,985787,0.0,100.0,0.0,Unrecognized label
+test,985787,41,0,0,985746,0.004159113479889672,99.99584088652011,0.004159113479889672,Test identity including formatting variants
+near,985746,1,0,0,985745,0.00010144601144716794,99.99573944472792,0.004260555272082103,Precautionary one-substitution hold against test
+validation,985745,1497,0,0,984248,0.15186483319722646,99.84388108181585,0.15611891818415136,Protect original validation identities after test priority
+repair,984248,0,3814,5500,984248,0.0,99.84388108181585,0.15611891818415136,"Start new chunk at orphan I, preserving type"
+bio_exclude,984248,0,0,0,984248,0.0,99.84388108181585,0.15611891818415136,Still invalid after deterministic repair
+conflict,984248,4762,0,0,979486,0.48382115076687987,99.3608152673955,0.6391847326045079,Exclude entire group with competing span targets
+duplicate,979486,21864,0,0,957622,2.232191169654288,97.14289192290018,2.8571080770998196,Redundant copy with identical tokens and equivalent spans
+format_duplicate,957622,25002,0,0,932620,2.6108422738825965,94.60664423450503,5.39335576549498,"Equivalent spans under formatting key, retain earliest"
+semantic,932620,0,0,0,932620,0.0,94.60664423450503,5.39335576549498,"Review only, retain uncertain cases and all-O"
+budget,932620,12204,0,0,920416,1.3085715511140656,93.36864860258859,6.631351397411408,Full conversation exceeds configured context
+pool,920416,0,0,0,920416,0.0,93.36864860258859,6.631351397411408,Eligible before sampling
+sample,920416,910416,0,0,10000,98.91353474950458,1.0144179219243101,98.9855820780757,"Outside selected subset, remains in full pool"

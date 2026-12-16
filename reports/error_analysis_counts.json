@@ -1,0 +1,156 @@
+{
+  "reviewer": "OpenAI Codex, case-by-case AI review",
+  "independent_human_review": false,
+  "sample_sha256": "bfd3714663d48d856a8da53dc183073a1ee61a73012cd3634309420660fc7384",
+  "predictions_sha256": "43b5b974ffd117e8c2bbe0a029587049f994ece78f42e20b3c6164e87a0958bb",
+  "decision_sha256": "2b8c1310500cf0e00f41092cc4345e2fe3646342ae4cceb3a089c2b44cc7d1c4",
+  "eligible_error_rows": 544,
+  "seed": 42,
+  "sample_rows": 40,
+  "unique_sentences": 40,
+  "multiple_kinds": 11,
+  "events": 81,
+  "gold_mentions": 98,
+  "predicted_mentions": 133,
+  "additional_spans": {
+    "primary_rows": 17,
+    "affected_rows": 24,
+    "events": 46,
+    "fp": 46,
+    "fn": 0
+  },
+  "span_errors": {
+    "primary_rows": 15,
+    "affected_rows": 16,
+    "events": 19,
+    "fp": 23,
+    "fn": 22
+  },
+  "boundary_direction": {
+    "shortened": 2,
+    "extended": 7,
+    "shifted": 1
+  },
+  "adjudication_ids": [
+    "test_000484",
+    "test_000743",
+    "test_000705",
+    "test_000072",
+    "test_000322",
+    "test_000844",
+    "test_000145",
+    "test_000545",
+    "test_000084"
+  ],
+  "ungrounded": 0,
+  "finish": {
+    "eos": 40
+  },
+  "largest_fp_row": "test_000743",
+  "largest_fp": 18,
+  "fp_only": 16,
+  "fn_only": 4,
+  "both": 20,
+  "tp": 61,
+  "fp": 72,
+  "fn": 37,
+  "categories": {
+    "extra": {
+      "primary": 14,
+      "affected": 21,
+      "events": 42,
+      "fp": 42,
+      "fn": 0
+    },
+    "boundary": {
+      "primary": 7,
+      "affected": 8,
+      "events": 10,
+      "fp": 10,
+      "fn": 10
+    },
+    "merge": {
+      "primary": 3,
+      "affected": 3,
+      "events": 3,
+      "fp": 3,
+      "fn": 6
+    },
+    "split": {
+      "primary": 3,
+      "affected": 3,
+      "events": 4,
+      "fp": 8,
+      "fn": 4
+    },
+    "miss": {
+      "primary": 4,
+      "affected": 11,
+      "events": 12,
+      "fp": 0,
+      "fn": 12
+    },
+    "affiliation": {
+      "primary": 3,
+      "affected": 4,
+      "events": 4,
+      "fp": 4,
+      "fn": 0
+    },
+    "span_type": {
+      "primary": 2,
+      "affected": 2,
+      "events": 2,
+      "fp": 2,
+      "fn": 2
+    },
+    "type": {
+      "primary": 1,
+      "affected": 2,
+      "events": 2,
+      "fp": 2,
+      "fn": 2
+    },
+    "count": {
+      "primary": 0,
+      "affected": 2,
+      "events": 2,
+      "fp": 1,
+      "fn": 1
+    },
+    "mixed": {
+      "primary": 3,
+      "affected": 0,
+      "events": 0,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "training_checks": {
+    "rows": 10000,
+    "title_outside": 86,
+    "title_other": 83,
+    "region_two_LOC": 18,
+    "सीएए_rows": 11,
+    "सीएए_ORG": 9,
+    "शो_rows": 23,
+    "शो_PER": 0,
+    "title_inside": 4,
+    "region_one_LOC": 22,
+    "डीजल_rows": 10,
+    "डीजल_ORG": 1,
+    "region_one_ORG": 2,
+    "region_other": 5,
+    "राखी_rows": 1,
+    "राखी_PER": 1
+  },
+  "full_test": {
+    "rows": 867,
+    "tp": 1304,
+    "fp": 822,
+    "fn": 625,
+    "same_text_different_type": 93,
+    "type_rows": 81,
+    "absent_from_input": 5
+  }
+}

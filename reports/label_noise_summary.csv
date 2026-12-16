@@ -1,0 +1,8 @@
+﻿category,rows,denominator,pct,confirmed_structural,basis,review_rows
+missing,179439,985787,18.20261374921763,,candidate only,32
+wrong_type,4013,985787,0.4070859120682257,,candidate only,32
+boundary,25023,985787,2.5383779660312014,,candidate only,32
+illegal_BIO,3825,985787,0.38801485513604866,3825,structural,32
+extra,44002,985787,4.46364174005135,,candidate only,32
+duplicate_conflict,4780,985787,0.4848917666798203,,format-key disagreement,24
+mismatch,0,985787,0.0,0,structural,0

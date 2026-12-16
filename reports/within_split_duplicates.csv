@@ -1,0 +1,13 @@
+﻿mode,split,total,unique,groups,rows,excess,max_repeat,identical_arrays,tokenization_or_spelling_diff,conflict_groups,conflict_rows,type,boundary,missing,equivalent_groups
+raw,train,985787,963174,20128,42741,22613,14,20128,0,0,0,0,0,0,20128
+raw,validation,13460,13455,5,10,5,2,5,0,0,0,0,0,0,5
+raw,test,867,864,2,5,3,3,,,,,,,,
+nfc,train,985787,963172,20128,42743,22615,14,20126,2,2,7,0,0,2,20126
+nfc,validation,13460,13455,5,10,5,2,5,0,0,0,0,0,0,5
+nfc,test,867,864,2,5,3,3,,,,,,,,
+compact,train,985787,961751,21417,45453,24036,14,20010,1407,344,741,5,274,89,21073
+compact,validation,13460,13455,5,10,5,2,5,0,0,0,0,0,0,5
+compact,test,867,864,2,5,3,3,,,,,,,,
+format,train,985787,936165,45464,95086,49622,14,18881,26583,2231,4780,144,1242,1214,43233
+format,validation,13460,13450,10,20,10,2,5,5,1,2,0,1,0,9
+format,test,867,864,2,5,3,3,,,,,,,,

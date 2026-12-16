@@ -1,0 +1,10 @@
+﻿property,assessment,card,observation,evidence,possible_explanation,impact
+Rows,"985,787 / 13,460 / 867","985,787 / 13,460 / 437","985,787 / 13,460 / 867",inventory and paper Table 3,Card flags its own table for revision. The release history behind 437 is unverified.,Keep every test line.
+Paper wording,"985,787 train","985,787 train","985,787",paper §3.6 versus Table 3,Prose exceeds one million for Hindi. Table rounds to 985.8K.,Use measured counts.
+Raw fields,Tokens and BIO,"words, ner with integer example",words and ner are string arrays,inventory and loader _generate_examples,Loader exposes tokens and ner_tags with ClassLabel encoding.,Read UTF-8 JSON Lines directly.
+Example IDs,Three types,"Washington 3, trade union 5/6",Raw tags are strings,card example vs loader ClassLabel.names,Example appears to interchange ORG and LOC. Intent cannot be proven from one noisy example.,"Use loader order, no remapping of strings."
+Test annotation,Native speakers,Volunteer review,3 empty pairs and 7 illegal sequences,test_integrity.json and paper §4,Review began from projected spans. Provenance cannot be verified row by row.,Keep order and original arrays.
+Split independence,Test identities forbidden,No disjointness guarantee,Repeated identities across all pairs,cross_split_overlap_before.csv,Possible reuse across partitions. Cause unknown.,Reserve test before validation.
+All-O prevalence,Unspecified,Unspecified,9.57% train,paper §3.4 and train_eda.json,Upstream retention of about 1% of entity-free English sentences is a different denominator from Hindi all-O prevalence.,Preserve negatives.
+Loading,Hindi configuration,Legacy load_dataset example,Archive extracted locally,Hub viewer reports unsupported script,Legacy loading code and newer hosted viewer differ.,Supply standard Parquet.
+License,CC0,CC0-1.0 with source-text caveat,No license file among the three JSONs,loader _LICENSE vs card licensing and paper ethics,Script declares CC BY-NC 4.0. The card disclaims text ownership.,Hold redistribution pending written clarification.
